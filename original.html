@@ -1,0 +1,2020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VOLTAGE BRIGHT — Premium Exhibition Booths & Neon Signage</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-yellow: #E8FF00;
+            --neon-pink: #FF10F0;
+            --neon-blue: #00D4FF;
+            --neon-orange: #FF6B00;
+            --neon-green: #39FF14;
+            --neon-purple: #BF00FF;
+            --neon-red: #FF073A;
+            --neon-yellow-glow: rgba(232, 255, 0, 0.6);
+            --neon-pink-glow: rgba(255, 16, 240, 0.6);
+            --neon-blue-glow: rgba(0, 212, 255, 0.6);
+            --dark-bg: #0a0a0a;
+            --darker-bg: #050505;
+            --card-bg: #111111;
+            --text-primary: #ffffff;
+            --text-secondary: #888888;
+            --accent-gradient: linear-gradient(135deg, #E8FF00 0%, #FF10F0 50%, #00D4FF 100%);
+            --border-subtle: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Noise Texture Overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* Neon Text Classes */
+        .neon-yellow {
+            color: var(--neon-yellow);
+            text-shadow: 
+                0 0 5px var(--neon-yellow),
+                0 0 10px var(--neon-yellow),
+                0 0 20px var(--neon-yellow),
+                0 0 40px var(--neon-yellow),
+                0 0 80px var(--neon-yellow);
+            animation: neonPulse 2s ease-in-out infinite alternate;
+        }
+
+        .neon-pink {
+            color: var(--neon-pink);
+            text-shadow: 
+                0 0 5px var(--neon-pink),
+                0 0 10px var(--neon-pink),
+                0 0 20px var(--neon-pink),
+                0 0 40px var(--neon-pink),
+                0 0 80px var(--neon-pink);
+            animation: neonPulse 2.5s ease-in-out infinite alternate;
+        }
+
+        .neon-blue {
+            color: var(--neon-blue);
+            text-shadow: 
+                0 0 5px var(--neon-blue),
+                0 0 10px var(--neon-blue),
+                0 0 20px var(--neon-blue),
+                0 0 40px var(--neon-blue),
+                0 0 80px var(--neon-blue);
+            animation: neonPulse 3s ease-in-out infinite alternate;
+        }
+
+        .neon-green {
+            color: var(--neon-green);
+            text-shadow: 
+                0 0 5px var(--neon-green),
+                0 0 10px var(--neon-green),
+                0 0 20px var(--neon-green),
+                0 0 40px var(--neon-green),
+                0 0 80px var(--neon-green);
+        }
+
+        .neon-orange {
+            color: var(--neon-orange);
+            text-shadow: 
+                0 0 5px var(--neon-orange),
+                0 0 10px var(--neon-orange),
+                0 0 20px var(--neon-orange),
+                0 0 40px var(--neon-orange),
+                0 0 80px var(--neon-orange);
+        }
+
+        @keyframes neonPulse {
+            from {
+                filter: brightness(1);
+            }
+            to {
+                filter: brightness(1.2);
+            }
+        }
+
+        @keyframes neonFlicker {
+            0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+                opacity: 1;
+            }
+            20%, 24%, 55% {
+                opacity: 0.6;
+            }
+        }
+
+        @keyframes neonBorderGlow {
+            0%, 100% {
+                box-shadow: 
+                    0 0 5px var(--neon-pink),
+                    0 0 10px var(--neon-pink),
+                    0 0 20px var(--neon-pink),
+                    inset 0 0 5px rgba(255, 16, 240, 0.1);
+            }
+            50% {
+                box-shadow: 
+                    0 0 10px var(--neon-pink),
+                    0 0 20px var(--neon-pink),
+                    0 0 40px var(--neon-pink),
+                    0 0 80px var(--neon-pink),
+                    inset 0 0 10px rgba(255, 16, 240, 0.2);
+            }
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.5rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(to bottom, rgba(10, 10, 10, 0.95), transparent);
+            transition: all 0.4s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(10, 10, 10, 0.98);
+            backdrop-filter: blur(20px);
+            padding: 1rem 4rem;
+            border-bottom: 1px solid rgba(255, 16, 240, 0.2);
+        }
+
+        .logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.8rem;
+            letter-spacing: 0.15em;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .logo span {
+            color: var(--neon-yellow);
+            text-shadow: 
+                0 0 5px var(--neon-yellow),
+                0 0 10px var(--neon-yellow),
+                0 0 20px var(--neon-yellow-glow),
+                0 0 40px var(--neon-yellow-glow);
+            animation: neonPulse 2s ease-in-out infinite alternate;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--neon-pink);
+            transition: width 0.3s ease;
+            box-shadow: 0 0 10px var(--neon-pink), 0 0 20px var(--neon-pink);
+        }
+
+        .nav-links a:hover {
+            color: var(--neon-pink);
+            text-shadow: 0 0 10px var(--neon-pink-glow);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: transparent;
+            color: var(--neon-yellow);
+            padding: 0.8rem 2rem;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            border: 2px solid var(--neon-yellow);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            box-shadow: 
+                0 0 5px var(--neon-yellow),
+                0 0 10px var(--neon-yellow-glow),
+                inset 0 0 5px rgba(232, 255, 0, 0.1);
+        }
+
+        .nav-cta:hover {
+            background: var(--neon-yellow);
+            color: var(--dark-bg);
+            box-shadow: 
+                0 0 10px var(--neon-yellow),
+                0 0 20px var(--neon-yellow),
+                0 0 40px var(--neon-yellow),
+                0 0 80px var(--neon-yellow-glow);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 8rem 4rem;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 20% 80%, rgba(255, 16, 240, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(232, 255, 0, 0.05) 0%, transparent 50%),
+                linear-gradient(180deg, var(--darker-bg) 0%, var(--dark-bg) 100%);
+        }
+
+        /* Neon Light Tubes Decoration */
+        .neon-tube {
+            position: absolute;
+            pointer-events: none;
+        }
+
+        .neon-tube-1 {
+            top: 15%;
+            left: 5%;
+            width: 3px;
+            height: 200px;
+            background: var(--neon-pink);
+            box-shadow: 
+                0 0 10px var(--neon-pink),
+                0 0 20px var(--neon-pink),
+                0 0 40px var(--neon-pink),
+                0 0 80px var(--neon-pink);
+            animation: neonFlicker 4s infinite;
+        }
+
+        .neon-tube-2 {
+            top: 10%;
+            right: 8%;
+            width: 150px;
+            height: 3px;
+            background: var(--neon-blue);
+            box-shadow: 
+                0 0 10px var(--neon-blue),
+                0 0 20px var(--neon-blue),
+                0 0 40px var(--neon-blue),
+                0 0 80px var(--neon-blue);
+            animation: neonFlicker 5s infinite 1s;
+        }
+
+        .neon-tube-3 {
+            bottom: 20%;
+            right: 5%;
+            width: 3px;
+            height: 150px;
+            background: var(--neon-yellow);
+            box-shadow: 
+                0 0 10px var(--neon-yellow),
+                0 0 20px var(--neon-yellow),
+                0 0 40px var(--neon-yellow),
+                0 0 80px var(--neon-yellow);
+            animation: neonFlicker 3s infinite 0.5s;
+        }
+
+        .neon-tube-4 {
+            bottom: 15%;
+            left: 10%;
+            width: 100px;
+            height: 3px;
+            background: var(--neon-green);
+            box-shadow: 
+                0 0 10px var(--neon-green),
+                0 0 20px var(--neon-green),
+                0 0 40px var(--neon-green),
+                0 0 80px var(--neon-green);
+            animation: neonFlicker 6s infinite 2s;
+        }
+
+        /* Neon Circle Decoration */
+        .neon-circle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .neon-circle-1 {
+            top: 20%;
+            right: 15%;
+            width: 100px;
+            height: 100px;
+            border: 3px solid var(--neon-pink);
+            box-shadow: 
+                0 0 10px var(--neon-pink),
+                0 0 20px var(--neon-pink),
+                0 0 40px var(--neon-pink),
+                inset 0 0 20px rgba(255, 16, 240, 0.1);
+            animation: neonPulse 3s ease-in-out infinite alternate;
+        }
+
+        .neon-circle-2 {
+            bottom: 25%;
+            left: 8%;
+            width: 60px;
+            height: 60px;
+            border: 2px solid var(--neon-blue);
+            box-shadow: 
+                0 0 10px var(--neon-blue),
+                0 0 20px var(--neon-blue),
+                0 0 40px var(--neon-blue),
+                inset 0 0 15px rgba(0, 212, 255, 0.1);
+            animation: neonPulse 4s ease-in-out infinite alternate-reverse;
+        }
+
+        .hero-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 16, 240, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+            background-size: 80px 80px;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(80px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 1000px;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 16, 240, 0.1);
+            border: 1px solid var(--neon-pink);
+            padding: 0.5rem 1.5rem;
+            margin-bottom: 2rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--neon-pink);
+            box-shadow: 
+                0 0 10px rgba(255, 16, 240, 0.3),
+                inset 0 0 10px rgba(255, 16, 240, 0.1);
+            animation: fadeInUp 0.8s ease forwards, neonBorderGlow 3s ease-in-out infinite;
+            opacity: 0;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 10vw, 8rem);
+            line-height: 0.95;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease 0.2s forwards;
+            opacity: 0;
+        }
+
+        .hero h1 .highlight {
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 30px rgba(255, 16, 240, 0.5));
+        }
+
+        .hero h1 .neon-text {
+            display: inline-block;
+            animation: neonFlicker 4s infinite;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            font-weight: 300;
+            animation: fadeInUp 0.8s ease 0.4s forwards;
+            opacity: 0;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.6s forwards;
+            opacity: 0;
+        }
+
+        .btn-primary {
+            background: transparent;
+            color: var(--neon-yellow);
+            padding: 1.2rem 3rem;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            border: 2px solid var(--neon-yellow);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            box-shadow: 
+                0 0 10px var(--neon-yellow-glow),
+                0 0 20px rgba(232, 255, 0, 0.2),
+                inset 0 0 10px rgba(232, 255, 0, 0.1);
+        }
+
+        .btn-primary:hover {
+            background: var(--neon-yellow);
+            color: var(--dark-bg);
+            box-shadow: 
+                0 0 20px var(--neon-yellow),
+                0 0 40px var(--neon-yellow),
+                0 0 80px var(--neon-yellow-glow);
+            transform: translateY(-3px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--neon-pink);
+            padding: 1.2rem 3rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            border: 2px solid var(--neon-pink);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            box-shadow: 
+                0 0 10px rgba(255, 16, 240, 0.3),
+                inset 0 0 10px rgba(255, 16, 240, 0.1);
+        }
+
+        .btn-secondary:hover {
+            background: var(--neon-pink);
+            color: var(--dark-bg);
+            box-shadow: 
+                0 0 20px var(--neon-pink),
+                0 0 40px var(--neon-pink),
+                0 0 80px var(--neon-pink-glow);
+            transform: translateY(-3px);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            background: var(--card-bg);
+            border-top: 1px solid var(--neon-pink);
+            border-bottom: 1px solid var(--neon-blue);
+            padding: 4rem;
+            box-shadow: 
+                0 -5px 30px rgba(255, 16, 240, 0.1),
+                0 5px 30px rgba(0, 212, 255, 0.1);
+        }
+
+        .stats-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            position: relative;
+        }
+
+        .stat-item:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 2px;
+            height: 60px;
+            background: linear-gradient(to bottom, var(--neon-pink), var(--neon-blue));
+            box-shadow: 0 0 10px var(--neon-pink);
+        }
+
+        .stat-number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 4rem;
+            line-height: 1;
+        }
+
+        .stat-item:nth-child(1) .stat-number { color: var(--neon-yellow); text-shadow: 0 0 20px var(--neon-yellow), 0 0 40px var(--neon-yellow-glow); }
+        .stat-item:nth-child(2) .stat-number { color: var(--neon-pink); text-shadow: 0 0 20px var(--neon-pink), 0 0 40px var(--neon-pink-glow); }
+        .stat-item:nth-child(3) .stat-number { color: var(--neon-blue); text-shadow: 0 0 20px var(--neon-blue), 0 0 40px var(--neon-blue-glow); }
+        .stat-item:nth-child(4) .stat-number { color: var(--neon-green); text-shadow: 0 0 20px var(--neon-green), 0 0 40px rgba(57, 255, 20, 0.6); }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-top: 0.5rem;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 8rem 4rem;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--neon-pink);
+            margin-bottom: 1rem;
+            text-shadow: 0 0 10px var(--neon-pink-glow);
+        }
+
+        .section-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+
+        /* Neon Showcase Section */
+        .neon-showcase {
+            background: var(--darker-bg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .neon-showcase::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(ellipse at 30% 50%, rgba(255, 16, 240, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 50%, rgba(0, 212, 255, 0.1) 0%, transparent 50%);
+        }
+
+        .neon-gallery {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .neon-sign-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-subtle);
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .neon-sign-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--neon-pink), var(--neon-blue), var(--neon-yellow));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .neon-sign-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .neon-sign-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 
+                0 20px 60px rgba(255, 16, 240, 0.2),
+                0 0 100px rgba(255, 16, 240, 0.1);
+        }
+
+        .neon-sign-preview {
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            letter-spacing: 0.1em;
+        }
+
+        .neon-sign-card:nth-child(1) .neon-sign-preview {
+            color: var(--neon-pink);
+            text-shadow: 
+                0 0 5px var(--neon-pink),
+                0 0 10px var(--neon-pink),
+                0 0 20px var(--neon-pink),
+                0 0 40px var(--neon-pink),
+                0 0 80px var(--neon-pink);
+            animation: neonFlicker 4s infinite;
+        }
+
+        .neon-sign-card:nth-child(2) .neon-sign-preview {
+            color: var(--neon-blue);
+            text-shadow: 
+                0 0 5px var(--neon-blue),
+                0 0 10px var(--neon-blue),
+                0 0 20px var(--neon-blue),
+                0 0 40px var(--neon-blue),
+                0 0 80px var(--neon-blue);
+            animation: neonPulse 3s ease-in-out infinite alternate;
+        }
+
+        .neon-sign-card:nth-child(3) .neon-sign-preview {
+            color: var(--neon-yellow);
+            text-shadow: 
+                0 0 5px var(--neon-yellow),
+                0 0 10px var(--neon-yellow),
+                0 0 20px var(--neon-yellow),
+                0 0 40px var(--neon-yellow),
+                0 0 80px var(--neon-yellow);
+            animation: neonFlicker 5s infinite 1s;
+        }
+
+        .neon-sign-card:nth-child(4) .neon-sign-preview {
+            color: var(--neon-green);
+            text-shadow: 
+                0 0 5px var(--neon-green),
+                0 0 10px var(--neon-green),
+                0 0 20px var(--neon-green),
+                0 0 40px var(--neon-green),
+                0 0 80px var(--neon-green);
+        }
+
+        .neon-sign-card:nth-child(5) .neon-sign-preview {
+            color: var(--neon-orange);
+            text-shadow: 
+                0 0 5px var(--neon-orange),
+                0 0 10px var(--neon-orange),
+                0 0 20px var(--neon-orange),
+                0 0 40px var(--neon-orange),
+                0 0 80px var(--neon-orange);
+            animation: neonPulse 2.5s ease-in-out infinite alternate;
+        }
+
+        .neon-sign-card:nth-child(6) .neon-sign-preview {
+            color: var(--neon-purple);
+            text-shadow: 
+                0 0 5px var(--neon-purple),
+                0 0 10px var(--neon-purple),
+                0 0 20px var(--neon-purple),
+                0 0 40px var(--neon-purple),
+                0 0 80px var(--neon-purple);
+            animation: neonFlicker 6s infinite 2s;
+        }
+
+        .neon-sign-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.05em;
+        }
+
+        .neon-sign-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 300;
+        }
+
+        /* Why Choose Us */
+        .why-section {
+            background: var(--dark-bg);
+        }
+
+        .why-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .why-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-subtle);
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .why-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--neon-yellow), var(--neon-pink));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .why-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .why-card:hover {
+            border-color: rgba(255, 16, 240, 0.3);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(255, 16, 240, 0.1);
+        }
+
+        .why-number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 5rem;
+            position: absolute;
+            top: 1rem;
+            right: 2rem;
+            line-height: 1;
+            background: linear-gradient(135deg, rgba(232, 255, 0, 0.15), rgba(255, 16, 240, 0.15));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .why-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 16, 240, 0.1);
+            border: 1px solid rgba(255, 16, 240, 0.3);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            box-shadow: 0 0 20px rgba(255, 16, 240, 0.1);
+        }
+
+        .why-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            letter-spacing: 0.05em;
+        }
+
+        .why-card p {
+            color: var(--text-secondary);
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        /* Services */
+        .services-section {
+            background: linear-gradient(180deg, var(--darker-bg) 0%, var(--dark-bg) 100%);
+            position: relative;
+        }
+
+        .services-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--neon-blue), transparent);
+            box-shadow: 0 0 20px var(--neon-blue);
+        }
+
+        .services-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .service-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-subtle);
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 0;
+            background: linear-gradient(to top, rgba(0, 212, 255, 0.1), transparent);
+            transition: height 0.4s ease;
+        }
+
+        .service-card:hover::after {
+            height: 100%;
+        }
+
+        .service-card:hover {
+            border-color: var(--neon-blue);
+            transform: translateY(-8px);
+            box-shadow: 
+                0 0 30px rgba(0, 212, 255, 0.2),
+                inset 0 0 30px rgba(0, 212, 255, 0.05);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            display: block;
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3));
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            letter-spacing: 0.05em;
+        }
+
+        .service-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            font-weight: 300;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Special Neon Service Card */
+        .service-card.neon-special {
+            border-color: var(--neon-pink);
+            box-shadow: 
+                0 0 20px rgba(255, 16, 240, 0.2),
+                inset 0 0 20px rgba(255, 16, 240, 0.05);
+        }
+
+        .service-card.neon-special::before {
+            content: 'POPULAR';
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--neon-pink);
+            color: var(--dark-bg);
+            padding: 0.25rem 0.75rem;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            box-shadow: 0 0 20px var(--neon-pink);
+        }
+
+        /* Portfolio */
+        .portfolio-section {
+            background: var(--darker-bg);
+        }
+
+        .portfolio-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .portfolio-card {
+            position: relative;
+            aspect-ratio: 4/3;
+            overflow: hidden;
+            background: var(--card-bg);
+            border: 1px solid var(--border-subtle);
+            transition: all 0.4s ease;
+        }
+
+        .portfolio-card:hover {
+            border-color: var(--neon-pink);
+            box-shadow: 0 0 40px rgba(255, 16, 240, 0.2);
+        }
+
+        .portfolio-img {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3rem;
+            color: rgba(255,255,255,0.1);
+            letter-spacing: 0.1em;
+            transition: all 0.4s ease;
+        }
+
+        .portfolio-card:hover .portfolio-img {
+            transform: scale(1.05);
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.95), transparent);
+            padding: 2rem;
+            transform: translateY(60px);
+            transition: transform 0.4s ease;
+        }
+
+        .portfolio-card:hover .portfolio-overlay {
+            transform: translateY(0);
+        }
+
+        .portfolio-tag {
+            display: inline-block;
+            background: var(--neon-pink);
+            color: var(--dark-bg);
+            padding: 0.3rem 0.8rem;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+            box-shadow: 0 0 15px var(--neon-pink);
+        }
+
+        .portfolio-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 0.05em;
+        }
+
+        .portfolio-meta {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+        }
+
+        /* Process */
+        .process-section {
+            background: var(--dark-bg);
+            position: relative;
+        }
+
+        .process-timeline {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .process-timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--neon-pink), var(--neon-blue), var(--neon-yellow), var(--neon-green), var(--neon-orange));
+            transform: translateX(-50%);
+            box-shadow: 0 0 20px rgba(255, 16, 240, 0.5);
+        }
+
+        .process-step {
+            display: flex;
+            align-items: center;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .process-step:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .process-content {
+            width: calc(50% - 60px);
+            background: var(--card-bg);
+            border: 1px solid var(--border-subtle);
+            padding: 2.5rem;
+            position: relative;
+            transition: all 0.4s ease;
+        }
+
+        .process-content:hover {
+            border-color: var(--neon-pink);
+            box-shadow: 0 0 30px rgba(255, 16, 240, 0.1);
+        }
+
+        .process-step:nth-child(odd) .process-content {
+            text-align: right;
+        }
+
+        .process-number {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 60px;
+            background: var(--dark-bg);
+            border: 3px solid var(--neon-pink);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            color: var(--neon-pink);
+            box-shadow: 
+                0 0 20px var(--neon-pink),
+                0 0 40px rgba(255, 16, 240, 0.3),
+                inset 0 0 20px rgba(255, 16, 240, 0.1);
+            z-index: 10;
+        }
+
+        .process-step:nth-child(2) .process-number { border-color: var(--neon-blue); color: var(--neon-blue); box-shadow: 0 0 20px var(--neon-blue), 0 0 40px rgba(0, 212, 255, 0.3), inset 0 0 20px rgba(0, 212, 255, 0.1); }
+        .process-step:nth-child(3) .process-number { border-color: var(--neon-yellow); color: var(--neon-yellow); box-shadow: 0 0 20px var(--neon-yellow), 0 0 40px rgba(232, 255, 0, 0.3), inset 0 0 20px rgba(232, 255, 0, 0.1); }
+        .process-step:nth-child(4) .process-number { border-color: var(--neon-green); color: var(--neon-green); box-shadow: 0 0 20px var(--neon-green), 0 0 40px rgba(57, 255, 20, 0.3), inset 0 0 20px rgba(57, 255, 20, 0.1); }
+        .process-step:nth-child(5) .process-number { border-color: var(--neon-orange); color: var(--neon-orange); box-shadow: 0 0 20px var(--neon-orange), 0 0 40px rgba(255, 107, 0, 0.3), inset 0 0 20px rgba(255, 107, 0, 0.1); }
+
+        .process-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.75rem;
+            letter-spacing: 0.05em;
+        }
+
+        .process-content p {
+            color: var(--text-secondary);
+            font-weight: 300;
+            font-size: 0.95rem;
+        }
+
+        /* Contact */
+        .contact-section {
+            background: linear-gradient(180deg, var(--darker-bg) 0%, var(--dark-bg) 100%);
+            position: relative;
+        }
+
+        .contact-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--neon-yellow), transparent);
+            box-shadow: 0 0 30px var(--neon-yellow);
+        }
+
+        .contact-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-info h2 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-info h2 .highlight {
+            color: var(--neon-yellow);
+            text-shadow: 
+                0 0 10px var(--neon-yellow),
+                0 0 20px var(--neon-yellow),
+                0 0 40px var(--neon-yellow-glow);
+        }
+
+        .contact-info p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+
+        .contact-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-method {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border-subtle);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .contact-method:hover {
+            border-color: var(--neon-pink);
+            transform: translateX(10px);
+            box-shadow: 0 0 30px rgba(255, 16, 240, 0.1);
+        }
+
+        .contact-method-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 16, 240, 0.1);
+            border: 1px solid rgba(255, 16, 240, 0.3);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            box-shadow: 0 0 15px rgba(255, 16, 240, 0.1);
+        }
+
+        .contact-method-text strong {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-method-text span {
+            font-size: 1.1rem;
+        }
+
+        .contact-form {
+            background: var(--card-bg);
+            border: 1px solid var(--border-subtle);
+            padding: 3rem;
+            position: relative;
+        }
+
+        .contact-form::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--neon-pink), var(--neon-blue), var(--neon-yellow));
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--text-secondary);
+            margin-bottom: 0.75rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            background: var(--dark-bg);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--neon-pink);
+            box-shadow: 
+                0 0 0 3px rgba(255, 16, 240, 0.1),
+                0 0 20px rgba(255, 16, 240, 0.1);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-submit {
+            width: 100%;
+            background: transparent;
+            color: var(--neon-yellow);
+            padding: 1.2rem;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            border: 2px solid var(--neon-yellow);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 
+                0 0 10px var(--neon-yellow-glow),
+                inset 0 0 10px rgba(232, 255, 0, 0.1);
+        }
+
+        .form-submit:hover {
+            background: var(--neon-yellow);
+            color: var(--dark-bg);
+            box-shadow: 
+                0 0 20px var(--neon-yellow),
+                0 0 40px var(--neon-yellow),
+                0 0 80px var(--neon-yellow-glow);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--darker-bg);
+            border-top: 1px solid var(--neon-pink);
+            padding: 4rem;
+            box-shadow: 0 -10px 40px rgba(255, 16, 240, 0.1);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 0.15em;
+        }
+
+        .footer-logo span {
+            color: var(--neon-yellow);
+            text-shadow: 0 0 10px var(--neon-yellow), 0 0 20px var(--neon-yellow-glow);
+        }
+
+        .footer-tagline {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        .footer-tagline em {
+            font-style: normal;
+            color: var(--neon-pink);
+            text-shadow: 0 0 10px var(--neon-pink);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .footer-social a {
+            width: 45px;
+            height: 45px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-social a:hover {
+            border-color: var(--neon-pink);
+            color: var(--neon-pink);
+            transform: translateY(-3px);
+            box-shadow: 0 0 20px rgba(255, 16, 240, 0.3);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .mobile-menu-btn span {
+            width: 25px;
+            height: 2px;
+            background: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .why-grid, .services-grid, .neon-gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .portfolio-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            nav {
+                padding: 1rem 2rem;
+            }
+            .nav-links {
+                display: none;
+            }
+            .mobile-menu-btn {
+                display: flex;
+            }
+            .hero {
+                padding: 6rem 2rem;
+            }
+            .neon-tube, .neon-circle {
+                display: none;
+            }
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+            }
+            .stat-item:nth-child(2)::after {
+                display: none;
+            }
+            section {
+                padding: 5rem 2rem;
+            }
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            .process-timeline::before {
+                left: 30px;
+            }
+            .process-step,
+            .process-step:nth-child(even) {
+                flex-direction: row;
+                justify-content: flex-start;
+            }
+            .process-content {
+                width: calc(100% - 90px);
+                margin-left: 30px;
+                text-align: left !important;
+            }
+            .process-number {
+                left: 30px;
+                position: relative;
+                flex-shrink: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            .services-grid, .neon-gallery {
+                grid-template-columns: 1fr;
+            }
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+            .why-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+            .stat-item::after {
+                display: none;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .footer-content {
+                flex-direction: column;
+                gap: 2rem;
+                text-align: center;
+            }
+            .contact-info h2 {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* Scroll Animations */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <a href="#" class="logo">VOLTAGE <span>BRIGHT</span></a>
+        <ul class="nav-links">
+            <li><a href="#neon">Neon Signs</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#process">Process</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a href="#contact" class="nav-cta">Get a Quote</a>
+        <button class="mobile-menu-btn" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-grid"></div>
+        
+        <!-- Neon Decorations -->
+        <div class="neon-tube neon-tube-1"></div>
+        <div class="neon-tube neon-tube-2"></div>
+        <div class="neon-tube neon-tube-3"></div>
+        <div class="neon-tube neon-tube-4"></div>
+        <div class="neon-circle neon-circle-1"></div>
+        <div class="neon-circle neon-circle-2"></div>
+        
+        <div class="hero-content">
+            <div class="hero-badge">
+                ⚡ Premium Exhibition Builds & Neon Signage
+            </div>
+            <h1>
+                We Build Exhibitions<br>
+                That <span class="highlight neon-text">Turn Heads</span>
+            </h1>
+            <p class="hero-subtitle">
+                Crafted with precision. Designed for impact. Delivered on time. From stunning exhibition booths to custom neon signage — we bring your brand to life.
+            </p>
+            <div class="hero-ctas">
+                <a href="#contact" class="btn-primary">
+                    Start Your Project
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </a>
+                <a href="#neon" class="btn-secondary">
+                    Explore Neon Signs
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 16v-4M12 8h.01"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+        <div class="stats-container">
+            <div class="stat-item animate-on-scroll">
+                <div class="stat-number">250+</div>
+                <div class="stat-label">Projects Completed</div>
+            </div>
+            <div class="stat-item animate-on-scroll">
+                <div class="stat-number">15+</div>
+                <div class="stat-label">Years Experience</div>
+            </div>
+            <div class="stat-item animate-on-scroll">
+                <div class="stat-number">500+</div>
+                <div class="stat-label">Neon Signs Created</div>
+            </div>
+            <div class="stat-item animate-on-scroll">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">On-Time Delivery</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Neon Showcase Section -->
+    <section class="neon-showcase" id="neon">
+        <div class="section-header">
+            <span class="section-tag">✨ Neon Light Products</span>
+            <h2 class="section-title">Custom Neon Signage</h2>
+            <p class="section-subtitle">Vibrant, durable, and tailor-made neon signs for storefronts, events, exhibitions, and interior spaces.</p>
+        </div>
+        <div class="neon-gallery">
+            <div class="neon-sign-card animate-on-scroll">
+                <div class="neon-sign-preview">OPEN</div>
+                <h3>Storefront Signs</h3>
+                <p>Eye-catching entrance signs that draw customers in</p>
+            </div>
+            <div class="neon-sign-card animate-on-scroll">
+                <div class="neon-sign-preview">DREAM</div>
+                <h3>Custom Text Signs</h3>
+                <p>Personalized messages in your choice of colors</p>
+            </div>
+            <div class="neon-sign-card animate-on-scroll">
+                <div class="neon-sign-preview">CAFÉ</div>
+                <h3>Business Logos</h3>
+                <p>Your brand identity illuminated in neon</p>
+            </div>
+            <div class="neon-sign-card animate-on-scroll">
+                <div class="neon-sign-preview">♥ LOVE</div>
+                <h3>Event Signage</h3>
+                <p>Wedding, party & celebration neon displays</p>
+            </div>
+            <div class="neon-sign-card animate-on-scroll">
+                <div class="neon-sign-preview">24/7</div>
+                <h3>Indoor Signs</h3>
+                <p>Ambient lighting for offices & retail spaces</p>
+            </div>
+            <div class="neon-sign-card animate-on-scroll">
+                <div class="neon-sign-preview">VIP</div>
+                <h3>Exhibition Neon</h3>
+                <p>Trade show & booth accent lighting</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why-section" id="why">
+        <div class="section-header">
+            <span class="section-tag">Why Choose Us</span>
+            <h2 class="section-title">Excellence in Every Detail</h2>
+            <p class="section-subtitle">We deliver world-class exhibition experiences with unmatched quality and reliability.</p>
+        </div>
+        <div class="why-grid">
+            <div class="why-card animate-on-scroll">
+                <span class="why-number">01</span>
+                <div class="why-icon">🔧</div>
+                <h3>Complete End-to-End Production</h3>
+                <p>Design → Engineering → Fabrication → Installation. You get a full turnkey service with a single trusted partner.</p>
+            </div>
+            <div class="why-card animate-on-scroll">
+                <span class="why-number">02</span>
+                <div class="why-icon">💎</div>
+                <h3>Premium Quality Materials</h3>
+                <p>We use only high-grade wood, acrylic, lighting, and metals to guarantee durability and a luxurious finish.</p>
+            </div>
+            <div class="why-card animate-on-scroll">
+                <span class="why-number">03</span>
+                <div class="why-icon">🎨</div>
+                <h3>Creative, Brand-Driven Designs</h3>
+                <p>Every booth is engineered to attract attention, increase foot traffic, and communicate your brand identity.</p>
+            </div>
+            <div class="why-card animate-on-scroll">
+                <span class="why-number">04</span>
+                <div class="why-icon">⏱️</div>
+                <h3>Reliable Delivery & Execution</h3>
+                <p>Your booth will be delivered on time, built to exact specifications, and installed with zero hassle.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services-section" id="services">
+        <div class="section-header">
+            <span class="section-tag">Our Services</span>
+            <h2 class="section-title">What We Create</h2>
+            <p class="section-subtitle">Comprehensive exhibition solutions from design to installation.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card animate-on-scroll">
+                <span class="service-icon">🏗️</span>
+                <h3>Exhibition Booth Design & Build</h3>
+                <p>Custom stands from 3x3m up to large two-floor builds. Tailored to your brand and event requirements.</p>
+            </div>
+            <div class="service-card neon-special animate-on-scroll">
+                <span class="service-icon">💡</span>
+                <h3>Custom Neon Light Signage</h3>
+                <p>Vibrant, durable, and tailor-made neon signs for storefronts, events, and exhibitions that demand attention.</p>
+            </div>
+            <div class="service-card animate-on-scroll">
+                <span class="service-icon">🪵</span>
+                <h3>Wood & Acrylic Fabrication</h3>
+                <p>High-precision cutting, CNC work, and custom structures crafted to perfection.</p>
+            </div>
+            <div class="service-card animate-on-scroll">
+                <span class="service-icon">🎪</span>
+                <h3>Event Installations</h3>
+                <p>Stages, brand activations, product display units, and immersive experience zones.</p>
+            </div>
+            <div class="service-card animate-on-scroll">
+                <span class="service-icon">🖥️</span>
+                <h3>3D Creative Design</h3>
+                <p>Photorealistic renders to visualize your booth and neon signs before manufacturing begins.</p>
+            </div>
+            <div class="service-card animate-on-scroll">
+                <span class="service-icon">🔌</span>
+                <h3>Electrical & LED Systems</h3>
+                <p>Complete electrical systems and dramatic LED/neon lighting solutions for maximum visual impact.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section class="portfolio-section" id="portfolio">
+        <div class="section-header">
+            <span class="section-tag">Our Work</span>
+            <h2 class="section-title">Featured Projects</h2>
+            <p class="section-subtitle">A showcase of our finest exhibition builds and neon installations.</p>
+        </div>
+        <div class="portfolio-grid">
+            <div class="portfolio-card animate-on-scroll">
+                <div class="portfolio-img">PROJECT 01</div>
+                <div class="portfolio-overlay">
+                    <span class="portfolio-tag">Technology</span>
+                    <h4 class="portfolio-title">Tech Summit 2024</h4>
+                    <p class="portfolio-meta">Wood, Acrylic, Neon LED • 12x8m</p>
+                </div>
+            </div>
+            <div class="portfolio-card animate-on-scroll">
+                <div class="portfolio-img">PROJECT 02</div>
+                <div class="portfolio-overlay">
+                    <span class="portfolio-tag">Neon Sign</span>
+                    <h4 class="portfolio-title">Luxury Hotel Entrance</h4>
+                    <p class="portfolio-meta">Custom Neon, Gold Frame • 3x1m</p>
+                </div>
+            </div>
+            <div class="portfolio-card animate-on-scroll">
+                <div class="portfolio-img">PROJECT 03</div>
+                <div class="portfolio-overlay">
+                    <span class="portfolio-tag">Retail</span>
+                    <h4 class="portfolio-title">Fashion Boutique</h4>
+                    <p class="portfolio-meta">Neon Logo, LED Accent • Custom</p>
+                </div>
+            </div>
+            <div class="portfolio-card animate-on-scroll">
+                <div class="portfolio-img">PROJECT 04</div>
+                <div class="portfolio-overlay">
+                    <span class="portfolio-tag">Exhibition</span>
+                    <h4 class="portfolio-title">Automotive Expo</h4>
+                    <p class="portfolio-meta">Metal, Glass, Neon • 15x10m</p>
+                </div>
+            </div>
+            <div class="portfolio-card animate-on-scroll">
+                <div class="portfolio-img">PROJECT 05</div>
+                <div class="portfolio-overlay">
+                    <span class="portfolio-tag">Event</span>
+                    <h4 class="portfolio-title">Wedding Backdrop</h4>
+                    <p class="portfolio-meta">Custom Neon Text • 2.5x1.5m</p>
+                </div>
+            </div>
+            <div class="portfolio-card animate-on-scroll">
+                <div class="portfolio-img">PROJECT 06</div>
+                <div class="portfolio-overlay">
+                    <span class="portfolio-tag">Corporate</span>
+                    <h4 class="portfolio-title">Office Reception</h4>
+                    <p class="portfolio-meta">Brand Neon Logo • Multi-color</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process -->
+    <section class="process-section" id="process">
+        <div class="section-header">
+            <span class="section-tag">Our Process</span>
+            <h2 class="section-title">How We Work</h2>
+            <p class="section-subtitle">A streamlined approach from concept to completion.</p>
+        </div>
+        <div class="process-timeline">
+            <div class="process-step animate-on-scroll">
+                <div class="process-number">1</div>
+                <div class="process-content">
+                    <h3>Discovery & Requirements</h3>
+                    <p>We listen to your goals, space size, brand identity, and budget to understand exactly what you need.</p>
+                </div>
+            </div>
+            <div class="process-step animate-on-scroll">
+                <div class="process-number">2</div>
+                <div class="process-content">
+                    <h3>3D Concept Creation</h3>
+                    <p>You receive a full photorealistic 3D render for approval before any fabrication begins.</p>
+                </div>
+            </div>
+            <div class="process-step animate-on-scroll">
+                <div class="process-number">3</div>
+                <div class="process-content">
+                    <h3>Precision Fabrication</h3>
+                    <p>We manufacture every element — including custom neon signs — in-house for complete quality control.</p>
+                </div>
+            </div>
+            <div class="process-step animate-on-scroll">
+                <div class="process-number">4</div>
+                <div class="process-content">
+                    <h3>Professional Installation</h3>
+                    <p>Our expert team delivers and installs at your event location with zero hassle.</p>
+                </div>
+            </div>
+            <div class="process-step animate-on-scroll">
+                <div class="process-number">5</div>
+                <div class="process-content">
+                    <h3>Post-Event Support</h3>
+                    <p>Dismantling, storage, and modifications — we're here whenever you need us.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact-section" id="contact">
+        <div class="contact-container">
+            <div class="contact-info animate-on-scroll">
+                <h2>Ready to Build<br>Something <span class="highlight">Unforgettable?</span></h2>
+                <p>Let's discuss your next exhibition project or custom neon sign. Our team is ready to bring your vision to life.</p>
+                <div class="contact-methods">
+                    <a href="https://wa.me/966XXXXXXXXX" class="contact-method">
+                        <div class="contact-method-icon">📱</div>
+                        <div class="contact-method-text">
+                            <strong>WhatsApp</strong>
+                            <span>+966 XX XXX XXXX</span>
+                        </div>
+                    </a>
+                    <a href="mailto:info@voltage.bright.v.com" class="contact-method">
+                        <div class="contact-method-icon">✉️</div>
+                        <div class="contact-method-text">
+                            <strong>Email</strong>
+                            <span>info@voltage.bright.v.com</span>
+                        </div>
+                    </a>
+                    <a href="https://instagram.com/voltage.bright.v" class="contact-method">
+                        <div class="contact-method-icon">📸</div>
+                        <div class="contact-method-text">
+                            <strong>Instagram</strong>
+                            <span>@voltage.bright.v</span>
+                        </div>
+                    </a>
+                    <div class="contact-method">
+                        <div class="contact-method-icon">📍</div>
+                        <div class="contact-method-text">
+                            <strong>Location</strong>
+                            <span>Saudi Arabia – Serving GCC & MENA</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-form animate-on-scroll">
+                <form action="#" method="POST">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" name="name" required placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" required placeholder="+966 XX XXX XXXX">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="company">Company Name</label>
+                            <input type="text" id="company" name="company" placeholder="Your Company">
+                        </div>
+                        <div class="form-group">
+                            <label for="project-type">Project Type</label>
+                            <select id="project-type" name="project-type">
+                                <option value="">Select type...</option>
+                                <option value="booth">Exhibition Booth</option>
+                                <option value="neon">Custom Neon Sign</option>
+                                <option value="both">Booth + Neon Signs</option>
+                                <option value="event">Event Installation</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="requirements">Your Requirements</label>
+                        <textarea id="requirements" name="requirements" placeholder="Tell us about your project, dimensions, event dates, neon colors/text, and any specific requirements..."></textarea>
+                    </div>
+                    <button type="submit" class="form-submit">
+                        Send Your Inquiry
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline;vertical-align:middle;margin-left:8px;">
+                            <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">VOLTAGE <span>BRIGHT</span></div>
+            <div class="footer-tagline"><em>Creativity</em> Engineered.</div>
+            <div class="footer-social">
+                <a href="https://instagram.com/voltage.bright.v" aria-label="Instagram">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
+                </a>
+                <a href="https://wa.me/966XXXXXXXXX" aria-label="WhatsApp">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                    </svg>
+                </a>
+                <a href="mailto:info@voltage.bright.v.com" aria-label="Email">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                        <polyline points="22,6 12,13 2,6"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Animate stats on scroll
+        const statNumbers = document.querySelectorAll('.stat-number');
+        const animateStats = (entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !entry.target.dataset.animated) {
+                    entry.target.dataset.animated = 'true';
+                    const target = entry.target;
+                    const text = target.textContent;
+                    const num = parseInt(text);
+                    if (!isNaN(num)) {
+                        let current = 0;
+                        const increment = num / 50;
+                        const suffix = text.includes('+') ? '+' : text.includes('%') ? '%' : '';
+                        const timer = setInterval(() => {
+                            current += increment;
+                            if (current >= num) {
+                                target.textContent = num + suffix;
+                                clearInterval(timer);
+                            } else {
+                                target.textContent = Math.floor(current) + suffix;
+                            }
+                        }, 30);
+                    }
+                }
+            });
+        };
+
+        const statsObserver = new IntersectionObserver(animateStats, { threshold: 0.5 });
+        statNumbers.forEach(stat => statsObserver.observe(stat));
+
+        // Neon sign hover effect enhancement
+        document.querySelectorAll('.neon-sign-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.querySelector('.neon-sign-preview').style.animation = 'none';
+                setTimeout(() => {
+                    card.querySelector('.neon-sign-preview').style.animation = '';
+                }, 10);
+            });
+        });
+    </script>
+</body>
+</html>

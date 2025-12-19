@@ -1,0 +1,255 @@
+╔══════════════════════════════════════════════════════════════════════╗
+║              VOLTAGE BRIGHT - NEON COLOR USAGE GUIDE                 ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+🎨 BOLD NEON COLOR PALETTE
+===========================
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ PRIMARY NEON COLORS                                                 │
+└─────────────────────────────────────────────────────────────────────┘
+
+🟡 NEON YELLOW (#E8FF00)
+   Used for:
+   ├─ Primary CTA buttons
+   ├─ Logo "فولتج" text
+   ├─ Stat 1 counter
+   ├─ Main product number "02"
+   ├─ Process step 3 circle
+   ├─ Capabilities heading "الإضاءة"
+   ├─ Contact form submit button
+   └─ Vision section heading
+
+🟣 NEON PINK (#FF10F0)
+   Used for:
+   ├─ Secondary CTA buttons
+   ├─ Hero badge border
+   ├─ Hero heading text
+   ├─ Section tags
+   ├─ Stats top border
+   ├─ Product number "02"
+   ├─ About section highlights
+   ├─ All card borders on hover
+   ├─ Portfolio tags
+   ├─ Process step 1 circle
+   ├─ Contact method icons
+   ├─ Footer top border
+   └─ Form focus states
+
+🔵 NEON BLUE (#00D4FF)
+   Used for:
+   ├─ Language toggle hover
+   ├─ Stats bottom border
+   ├─ Product number "01"
+   ├─ About section tag
+   ├─ Service card hover
+   ├─ Process step 2 circle
+   ├─ Capabilities heading "الشاشات"
+   └─ Client logo hover glow
+
+🟢 NEON GREEN (#39FF14)
+   Used for:
+   ├─ Stat 4 counter
+   ├─ About feature checkmarks
+   ├─ Process step 4 circle
+   └─ Capabilities heading "ورش التصنيع"
+
+🟠 NEON ORANGE (#FF6B00)
+   Used for:
+   └─ Process step 5 circle
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ BACKGROUND COLORS                                                   │
+└─────────────────────────────────────────────────────────────────────┘
+
+⬛ Dark BG (#0a0a0a)
+   ├─ Body background
+   ├─ Most sections
+   └─ Form inputs
+
+⬛ Darker BG (#050505)
+   ├─ Hero section
+   ├─ Main products section
+   ├─ Portfolio section
+   └─ Footer background
+
+⬛ Card BG (#111111)
+   ├─ Stats bar
+   ├─ Service cards
+   ├─ Portfolio cards
+   ├─ Process content boxes
+   ├─ Capabilities cards
+   ├─ Contact methods
+   └─ Contact form
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ TEXT COLORS                                                         │
+└─────────────────────────────────────────────────────────────────────┘
+
+⬜ Text Primary (#ffffff)
+   └─ All headings and main text
+
+◽ Text Secondary (#888888)
+   ├─ Subtitles
+   ├─ Descriptions
+   ├─ Meta text
+   └─ Form labels
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ GLOW EFFECTS                                                        │
+└─────────────────────────────────────────────────────────────────────┘
+
+All neon colors have multi-layer text-shadow:
+
+text-shadow:
+    0 0 5px   [color],    /* Inner glow */
+    0 0 10px  [color],    /* Medium glow */
+    0 0 20px  [color],    /* Outer glow */
+    0 0 40px  [color],    /* Far glow */
+    0 0 80px  [color];    /* Atmosphere */
+
+Box-shadow for borders:
+
+box-shadow:
+    0 0 10px  [color],    /* Border glow */
+    0 0 20px  [color],    /* Medium glow */
+    inset 0 0 10px rgba([color], 0.1);  /* Inner light */
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ SECTION COLOR MAPPING                                               │
+└─────────────────────────────────────────────────────────────────────┘
+
+Hero Section
+  ├─ Badge: Pink border + glow
+  ├─ Heading: Pink text
+  ├─ Highlight: Yellow text
+  ├─ Primary CTA: Yellow border
+  └─ Secondary CTA: Pink border
+
+Stats Bar
+  ├─ Top border: Pink
+  ├─ Bottom border: Blue
+  ├─ Stat 1: Yellow
+  ├─ Stat 2: Pink
+  ├─ Stat 3: Blue
+  └─ Stat 4: Green
+
+Main Products
+  ├─ Section tag: Pink
+  ├─ Title highlight: Yellow
+  ├─ Product 1 number: Blue
+  └─ Product 2 number: Pink
+
+About
+  ├─ Section tag: Blue
+  ├─ Title highlight: Pink
+  ├─ Subtitle: Yellow
+  └─ Checkmarks: Green
+
+Clients
+  ├─ Section tag: Yellow
+  ├─ Title highlight: Blue
+  └─ Logo hover: Blue glow
+
+Services
+  ├─ Section tag: Pink
+  ├─ Title highlight: Yellow
+  ├─ Featured badge: Pink
+  └─ Card hover: Blue gradient
+
+Portfolio
+  ├─ Section tag: Blue
+  ├─ Title highlight: Pink
+  ├─ Tags: Pink badges
+  └─ Card hover: Pink glow
+
+Process
+  ├─ Section tag: Yellow
+  ├─ Title highlight: Blue
+  ├─ Step 1: Pink
+  ├─ Step 2: Blue
+  ├─ Step 3: Yellow
+  ├─ Step 4: Green
+  └─ Step 5: Orange
+
+Capabilities
+  ├─ Section tag: Pink
+  ├─ Title highlight: Yellow
+  ├─ LED screens: Blue
+  ├─ Sound: Pink
+  ├─ Lighting: Yellow
+  └─ Workshop: Green
+
+Values
+  ├─ Section tag: Blue
+  ├─ Title highlight: Pink
+  └─ Icons: Mixed neon colors
+
+Vision
+  ├─ Heading: Yellow
+  └─ Quote: Pink
+
+Contact
+  ├─ Title highlight: Yellow
+  ├─ Method icons: Pink background
+  ├─ Form border: Multi-color gradient
+  ├─ Focus states: Pink
+  └─ Submit button: Yellow
+
+Footer
+  ├─ Top border: Pink with glow
+  ├─ Logo highlight: Yellow
+  └─ Social hover: Pink
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ CSS CLASSES FOR NEON COLORS                                         │
+└─────────────────────────────────────────────────────────────────────┘
+
+Use these classes to apply neon colors with glow:
+
+.neon-yellow   - Yellow text with full glow effect + pulse
+.neon-pink     - Pink text with full glow effect + pulse
+.neon-blue     - Blue text with full glow effect + pulse
+.neon-green    - Green text with full glow effect
+.neon-orange   - Orange text with full glow effect
+
+Example:
+<h2 class="neon-yellow">Your Text</h2>
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ ANIMATION EFFECTS                                                   │
+└─────────────────────────────────────────────────────────────────────┘
+
+neonPulse (2-3s infinite)
+  ├─ .neon-yellow (2s)
+  ├─ .neon-pink (2.5s)
+  └─ .neon-blue (3s)
+
+neonFlicker (3-6s infinite)
+  ├─ Neon tube 1 (4s)
+  ├─ Neon tube 2 (5s, 1s delay)
+  ├─ Neon tube 3 (3s, 0.5s delay)
+  └─ Neon tube 4 (6s, 2s delay)
+
+neonBorderGlow (3s infinite)
+  └─ Hero badge
+
+═══════════════════════════════════════════════════════════════════════
+
+💡 TIPS FOR USING NEON COLORS
+==============================
+
+1. Use Yellow for primary actions (main CTAs, important highlights)
+2. Use Pink for secondary elements (borders, accents, hover states)
+3. Use Blue for tertiary elements (links, subtle highlights)
+4. Don't overuse - let dark background breathe
+5. Maintain contrast for readability
+6. Use glow effects sparingly for impact
+7. Pair colors thoughtfully (yellow+pink, blue+pink work well)
+8. Keep text on dark backgrounds for legibility
+
+═══════════════════════════════════════════════════════════════════════
+
+Built with ⚡ VOLTAGE BRIGHT ⚡
+
+═══════════════════════════════════════════════════════════════════════
